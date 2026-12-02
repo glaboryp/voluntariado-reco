@@ -1,7 +1,8 @@
 import { getActivity } from './activities';
 import type { SessionUser } from './auth';
-import { confirmationEmail } from './emails';
-import { smtpSend, type Send } from './mail';
+import { listAdmins } from './admins';
+import { adminSignupEmail, confirmationEmail } from './emails';
+import { sendMany, smtpSend, type Send } from './mail';
 import { getProfile } from './profiles';
 import { markConfirmationSent, signUp, type SignupResult } from './signups';
 
@@ -21,11 +22,15 @@ export async function completeSignup(activityId: number, user: SessionUser, send
   if (result !== 'ok') return result;
   const [activity, profile] = await Promise.all([getActivity(activityId), getProfile(user.id)]);
   if (!activity || !profile) return result;
+  const notifyAdmins = listAdmins()
+    .then((admins) => sendMany(admins.map((to) => adminSignupEmail(activity, profile, to)), send))
+    .catch((e) => console.error('Admin signup notice failed:', e));
   try {
     await send(confirmationEmail(activity, profile));
     await markConfirmationSent(activityId, user.id);
   } catch (e) {
     console.error('Confirmation email failed:', e);
   }
+  await notifyAdmins;
   return result;
 }
