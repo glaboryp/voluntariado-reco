@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Esta Navidad, cuenta contigo</title><style>*{margin:0}html,body{overflow:hidden;background:#0b3035}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c" width="1080" height="1920"></canvas><script>
+const c=document.querySelector('#c'),x=c.getContext('2d'),logo=new Image();logo.src='logo.webp';
+const cream='#fff4dd',teal='#2bb39a',dark='#0b3035',url='voluntariado-recoletos.vercel.app';
+const pages=[
+ {from:0,to:4.2,eyebrow:'ESTA NAVIDAD',lines:['Hay muchas','formas de','estar cerca.'],sub:'Una hora, una tarde, un pequeño gesto.\nTu tiempo puede hacer la diferencia.',accent:2},
+ {from:4.2,to:8.1,eyebrow:'ENCUENTRA TU FORMA',lines:['Elige el plan','que encaja','contigo.'],sub:'Descubre los voluntariados disponibles\ny encuentra el que más te ilusione.',accent:2},
+ {from:8.1,to:11.8,eyebrow:'APUNTARTE ES FÁCIL',lines:['Elige.','Apúntate.','Comparte.'],sub:'Consulta fechas, lugares y plazas\ndirectamente en la web.',accent:2},
+ {from:11.8,to:16,eyebrow:'TE ESPERAMOS',lines:['Esta Navidad,','cuenta','contigo.'],sub:'Entra y descubre cómo participar',accent:2,cta:true}
+];
+function smooth(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+function draw(t){x.fillStyle=dark;x.fillRect(0,0,1080,1920);let bg=x.createRadialGradient(780+45*Math.sin(t*.25),570,0,650,750,1150);bg.addColorStop(0,'#15565a');bg.addColorStop(1,dark);x.fillStyle=bg;x.fillRect(0,0,1080,1920);
+ // calm orbit rings, slow drift
+ x.strokeStyle='rgba(43,179,154,.16)';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.arc(880,620,370+i*86+10*Math.sin(t*.4+i),0,Math.PI*2);x.stroke()}
+ let p=pages.find(q=>t>=q.from&&t<q.to)||pages.at(-1),local=t-p.from,fadeIn=smooth(local/.7),fadeOut=smooth((p.to-t)/.55),alpha=fadeIn*fadeOut, rise=(1-fadeIn)*25;
+ x.globalAlpha=alpha;x.fillStyle=teal;x.fillRect(88,216,7,48);x.fillStyle=cream;x.font='600 30px Arial';x.letterSpacing='5px';x.fillText(p.eyebrow,120,250);x.letterSpacing='0px';
+ p.lines.forEach((s,i)=>{x.fillStyle=i===p.accent?teal:cream;x.font='bold 92px Arial';x.fillText(s,88,570+i*116+rise)});
+ x.fillStyle='rgba(255,244,221,.79)';x.font='38px Arial';p.sub.split('\n').forEach((s,i)=>x.fillText(s,92,1000+i*58));
+ if(p.cta){x.globalAlpha=alpha*(.8+.2*Math.sin(t*2));x.fillStyle=teal;x.beginPath();x.roundRect(88,1170,904,122,60);x.fill();x.fillStyle=dark;x.font='bold 39px Arial';x.textAlign='center';x.fillText(url,540,1246);x.textAlign='left'}
+ x.globalAlpha=.88;if(logo.complete&&logo.naturalWidth)x.drawImage(logo,88,1570,390,150);x.globalAlpha=1;
+ // URL remains as a quiet footer through the entire film
+ x.fillStyle='rgba(255,244,221,.65)';x.font='28px Arial';x.fillText(url,88,1800);
+}
+window.drawFrame=draw;
+</script>
