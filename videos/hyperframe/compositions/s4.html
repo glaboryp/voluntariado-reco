@@ -1,0 +1,40 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:"Outfit",sans-serif;color:#fff4dd}
+.disp{font-family:"Playfair Display",serif;font-weight:700}
+.eb{position:absolute;left:100px;font-size:32px;letter-spacing:8px;font-weight:600;color:#2bb39a}
+.ln{position:absolute;left:100px;width:880px;overflow:hidden}
+.ln span{display:block;white-space:nowrap}
+.acc{color:#2bb39a}
+.sub{position:absolute;left:100px;width:880px;font-size:38px;line-height:1.4;color:rgba(255,244,221,.8)}
+.ln{height:130px}.ln span{font-size:108px;line-height:130px}
+.logo{position:absolute;left:100px;top:300px;width:420px}
+.pill{position:absolute;left:70px;top:1180px;width:940px;height:150px;border-radius:75px;background:#2bb39a;color:#0b3035;font:700 46px/150px "Outfit",sans-serif;text-align:center}
+.dot{position:absolute;left:520px;top:1255px;width:26px;height:26px;border-radius:50%}
+</style>
+<div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+  <img id="d-logo" class="clip logo" src="assets/logo.webp" data-start="0" data-duration="4">
+  <p id="d-eb" class="clip eb" style="top:560px" data-start="0.1" data-duration="3.9">TE ESPERAMOS</p>
+  <div class="clip ln disp" style="top:640px" data-start="0.2" data-duration="3.8"><span id="d-l1">Esta Navidad,</span></div>
+  <div class="clip ln disp acc" style="top:770px" data-start="0.2" data-duration="3.8"><span id="d-l2">cuenta contigo.</span></div>
+  <p id="d-sub" class="clip sub" style="top:960px" data-start="0.2" data-duration="3.8">Apúntate a los voluntariados en:</p>
+  <div id="d-pill" class="clip pill" data-start="0.2" data-duration="3.8">voluntariado-recoletos.vercel.app</div>
+  <div id="d-dots" class="clip" data-start="0.2" data-duration="3.8" data-layout-ignore>
+    <i class="dot" style="background:#fff4dd"></i><i class="dot" style="background:#2bb39a"></i><i class="dot" style="background:#fff4dd"></i><i class="dot" style="background:#2bb39a"></i><i class="dot" style="background:#fff4dd"></i><i class="dot" style="background:#2bb39a"></i><i class="dot" style="background:#fff4dd"></i><i class="dot" style="background:#2bb39a"></i><i class="dot" style="background:#fff4dd"></i><i class="dot" style="background:#2bb39a"></i><i class="dot" style="background:#fff4dd"></i><i class="dot" style="background:#2bb39a"></i>
+  </div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#d-logo",{opacity:0,y:-30},{opacity:1,y:0,duration:.6,ease:"power3.out"},0);
+tl.fromTo("#d-eb",{opacity:0,x:-40},{opacity:1,x:0,duration:.5,ease:"power3.out"},.1);
+["#d-l1","#d-l2"].forEach((s,i)=>tl.fromTo(s,{yPercent:115},{yPercent:0,duration:.7,ease:"power4.out"},.2+i*.18));
+tl.fromTo("#d-sub",{opacity:0,y:30},{opacity:1,y:0,duration:.5,ease:"power2.out"},.9);
+tl.fromTo("#d-pill",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.7,ease:"back.out(1.8)"},1.1);
+tl.fromTo("#d-pill",{boxShadow:"0 0 0 0 rgba(43,179,154,.6)"},{boxShadow:"0 0 0 36px rgba(43,179,154,0)",duration:.8,ease:"power2.out",repeat:2},1.9);
+document.querySelectorAll("#d-dots .dot").forEach((d,i)=>{
+ const a=i/12*Math.PI*2,r=380+(i%3)*70;
+ tl.fromTo(d,{x:0,y:0,opacity:1,scale:1},{x:Math.cos(a)*r,y:Math.sin(a)*r*.6,opacity:0,scale:.3,duration:1.1,ease:"power3.out"},1.5);
+});
+window.__timelines["s4"]=tl;
+</script>
+</template>
