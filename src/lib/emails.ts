@@ -106,3 +106,33 @@ export function changeEmail(before: Activity, after: Activity, p: Person): Mail 
   });
   return render(p.email, COPY.change, after, p.fullName, rows, '/mis-voluntariados');
 }
+
+export function adminSignupEmail(a: Activity, p: Person & { phone: string }, to: string): Mail {
+  const url = `${process.env.SITE_URL ?? ''}/admin/voluntariados/${a.id}`;
+  const intro = `${p.fullName} se ha apuntado a ${a.title}.`;
+  const rows: Row[] = [
+    { label: 'Email', value: p.email },
+    { label: 'Teléfono', value: p.phone },
+    ...detailRows(a),
+    { label: 'Plazas', value: `${a.taken} de ${a.capacity} ocupadas` },
+  ];
+  const htmlRows = rows
+    .map((r) => `<tr><td style="padding:5px 14px 5px 0;color:#8aa5a8;font-size:12px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;vertical-align:top">${esc(r.label)}</td>
+      <td style="padding:5px 0;color:#12292b;font-size:14px;font-weight:600">${esc(r.value)}</td></tr>`)
+    .join('');
+  const html = `<!doctype html><html lang="es"><body style="margin:0;background:#12292b;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#12292b;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:12px;overflow:hidden">
+<tr><td style="background:#0b7a85;padding:12px 28px;color:#ffffff;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Panel de admins · Nueva inscripción</td></tr>
+<tr><td style="padding:24px 28px 0;color:#12292b;font-size:20px;font-weight:700;line-height:1.3">${esc(intro)}</td></tr>
+<tr><td style="padding:20px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-left:4px solid #0b7a85;background:#f3f7f6;padding:12px 16px">${htmlRows}</table></td></tr>
+<tr><td style="padding:0 28px 28px"><a href="${esc(url)}" style="display:inline-block;background:#12292b;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px">Ver inscritos</a></td></tr>
+</table>
+<p style="color:#8aa5a8;font-size:12px;margin:16px 0 0">Te llega porque eres admin de Recoletos Voluntariado.</p>
+</td></tr></table></body></html>`;
+  const text = [
+    'NUEVA INSCRIPCIÓN (aviso para admins)', '', intro, '', ...rows.map((r) => `${r.label}: ${r.value}`), '',
+    `Ver inscritos: ${url}`, '', 'Te llega porque eres admin de Recoletos Voluntariado.',
+  ].join('\n');
+  return { to, subject: `Nueva inscripción: ${p.fullName} → ${a.title}`, html, text };
+}

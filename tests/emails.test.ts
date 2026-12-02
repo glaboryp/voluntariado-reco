@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { cancellationEmail, changeEmail, confirmationEmail, reminderEmail, removedEmail } from '../src/lib/emails';
+import { adminSignupEmail, cancellationEmail, changeEmail, confirmationEmail, reminderEmail, removedEmail } from '../src/lib/emails';
 import { sendMany, type Mail } from '../src/lib/mail';
 import type { Activity } from '../src/lib/rules';
 import { formatRange } from '../src/lib/time';
@@ -51,6 +51,13 @@ describe('plantillas', () => {
     expect(m.text).toContain(formatRange(after.startsAt, after.endsAt));
     expect(m.text).not.toMatch(/Lugar:.*→/);
     expect(m.text).toMatch(/Fecha y hora:.*→/);
+  });
+
+  test('aviso a admins escapa los datos de la persona', () => {
+    const m = adminSignupEmail(activity, { ...person, fullName: '<i>Ana</i>', phone: '600' }, 'jefa@x.es');
+    expect(m.to).toBe('jefa@x.es');
+    expect(m.html).toContain('&lt;i&gt;Ana&lt;/i&gt;');
+    expect(m.html).not.toContain('<i>Ana</i>');
   });
 
   test('escapa el texto del usuario en el html', () => {
