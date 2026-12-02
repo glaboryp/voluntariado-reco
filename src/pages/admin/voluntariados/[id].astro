@@ -90,10 +90,10 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
               <td>{p.fullName}{!p.confirmationSent && <span class="warn" title="No le llegó el email de confirmación"> ⚠ sin email de confirmación</span>}</td>
               <td><a href={`tel:${p.phone}`}>{p.phone}</a></td>
               <td class="email">{p.email}</td>
-              <td>{p.isAdult ? 'Sí' : 'No'}</td>
-              <td>{p.hasCar === null ? '—' : p.hasCar ? 'Sí' : 'No'}</td>
-              <td>{p.referredBy ?? '—'}</td>
-              <td>{formatRange(p.createdAt, null)}</td>
+              <td data-label="Mayor de edad">{p.isAdult ? 'Sí' : 'No'}</td>
+              <td data-label="Coche">{p.hasCar === null ? '—' : p.hasCar ? 'Sí' : 'No'}</td>
+              <td data-label="Invitada por">{p.referredBy ?? '—'}</td>
+              <td data-label="Inscripción">{formatRange(p.createdAt, null)}</td>
               <td><button class="btn btn--quiet small-btn" data-dialog={`remove-${p.userId}`}>Quitar</button>
                 <ConfirmDialog id={`remove-${p.userId}`} title={`¿Avisamos por email a ${p.fullName} de que se le ha dado de baja?`}>
                   <p>Dejará de estar apuntada a {activity.title}.</p>
@@ -171,5 +171,6 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
     .table thead { display: none; }
     .table tr { display: grid; gap: 0.25rem; padding-block: 1rem; border-bottom: 1px solid var(--surface); }
     .table td { border: 0; padding: 0; }
+    .table td[data-label]::before { content: attr(data-label) ': '; color: var(--ink-soft); }
   }
 </style>

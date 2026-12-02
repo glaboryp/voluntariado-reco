@@ -5,7 +5,7 @@ import {
 import { addAdmin, isAdmin, listAdmins, removeAdmin } from '../src/lib/admins';
 import { getProfile } from '../src/lib/profiles';
 import { purgeVolunteerData } from '../src/lib/purge';
-import { confirmationSentFor, listSignups, listUserActivities, markConfirmationSent, removeSignup, signUp } from '../src/lib/signups';
+import { confirmationSentFor, listAllSignups, listSignups, listUserActivities, markConfirmationSent, removeSignup, signUp } from '../src/lib/signups';
 import { upsertUserFromGoogle } from '../src/lib/users';
 import { q } from '../src/lib/db';
 import { activityInput, mkActivity, mkUser } from './helpers';
@@ -62,6 +62,21 @@ describe('inscripciones', () => {
     await markConfirmationSent(a, u);
     [p] = await listSignups(a);
     expect(p.confirmationSent).toBe(true);
+  });
+
+  test('listAllSignups agrupa por persona con sus voluntariados por fecha', async () => {
+    const late = await mkActivity({ title: 'Tarde', startsAt: new Date('2027-12-14T09:00Z') });
+    const early = await mkActivity({ title: 'Pronto' });
+    const u1 = await mkUser(1);
+    const u2 = await mkUser(2);
+    await signUp(late, u1);
+    await signUp(early, u1);
+    await signUp(late, u2);
+    const people = await listAllSignups();
+    expect(people).toMatchObject([
+      { userId: u1, fullName: 'Persona 1', email: 'user1@x.es', activities: [{ id: early, title: 'Pronto' }, { id: late, title: 'Tarde' }] },
+      { userId: u2, fullName: 'Persona 2', hasCar: true, referredBy: 'Marta', activities: [{ id: late, title: 'Tarde' }] },
+    ]);
   });
 });
 

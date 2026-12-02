@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-const { title, current } = Astro.props as { title: string; current: 'voluntariados' | 'admins' | 'borrar' };
+const { title, current } = Astro.props as { title: string; current: 'voluntariados' | 'personas' | 'admins' | 'borrar' };
 const links = [
   { href: '/admin', label: 'Voluntariados', key: 'voluntariados' },
+  { href: '/admin/personas', label: 'Personas apuntadas', key: 'personas' },
   { href: '/admin/admins', label: 'Admins', key: 'admins' },
   { href: '/admin/borrar-datos', label: 'Borrar datos', key: 'borrar' },
 ];
