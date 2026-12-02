@@ -1,0 +1,35 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:"Outfit",sans-serif;color:#fff4dd}
+.disp{font-family:"Playfair Display",serif;font-weight:700}
+.eb{position:absolute;left:100px;font-size:32px;letter-spacing:8px;font-weight:600;color:#2bb39a}
+.ln{position:absolute;left:100px;width:880px;overflow:hidden}
+.ln span{display:block;white-space:nowrap}
+.acc{color:#2bb39a}
+.sub{position:absolute;left:100px;width:880px;font-size:38px;line-height:1.4;color:rgba(255,244,221,.8)}
+.row{position:absolute;left:100px;width:880px;height:170px}
+.num{position:absolute;left:0;top:0;width:150px;height:150px;border-radius:50%;background:#2bb39a;color:#0b3035;font:700 84px/150px "Playfair Display",serif;text-align:center}
+.row b{position:absolute;left:200px;top:10px;font:700 112px/130px "Playfair Display",serif;color:#fff4dd}
+.bar{position:absolute;left:200px;top:150px;width:520px;height:6px;border-radius:3px;background:#2bb39a;transform-origin:left}
+</style>
+<div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+  <p id="c-eb" class="clip eb" style="top:520px" data-start="0.1" data-duration="3.4">APUNTARTE ES FÁCIL</p>
+  <div id="c-r1" class="clip row" style="top:640px" data-start="0.2" data-duration="3.3"><div class="num">1</div><b>Elige.</b><div class="bar"></div></div>
+  <div id="c-r2" class="clip row" style="top:880px" data-start="0.2" data-duration="3.3"><div class="num">2</div><b>Apúntate.</b><div class="bar"></div></div>
+  <div id="c-r3" class="clip row" style="top:1120px" data-start="0.2" data-duration="3.3"><div class="num">3</div><b>Comparte.</b><div class="bar"></div></div>
+  <p id="c-sub" class="clip sub" style="top:1400px" data-start="0.2" data-duration="3.3">Con tu cuenta de Google, en un minuto.<br>Fechas, lugares y plazas, todo en la web.</p>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#c-eb",{opacity:0,x:-40},{opacity:1,x:0,duration:.5,ease:"power3.out"},.1);
+["#c-r1","#c-r2","#c-r3"].forEach((r,i)=>{
+ const t=.35+i*.4;
+ tl.fromTo(r+" .num",{scale:0,rotation:-90},{scale:1,rotation:0,duration:.5,ease:"back.out(2)"},t);
+ tl.fromTo(r+" b",{opacity:0,x:-60},{opacity:1,x:0,duration:.5,ease:"power3.out"},t+.1);
+ tl.fromTo(r+" .bar",{scaleX:0},{scaleX:1,duration:.5,ease:"power3.inOut"},t+.25);
+});
+tl.fromTo("#c-sub",{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:"power2.out"},1.7);
+tl.to(["#c-eb","#c-r1","#c-r2","#c-r3","#c-sub"],{opacity:0,y:-60,duration:.4,ease:"power2.in",stagger:.04},3.0);
+window.__timelines["s3"]=tl;
+</script>
+</template>

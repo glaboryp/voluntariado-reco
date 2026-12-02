@@ -1,0 +1,38 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:"Outfit",sans-serif;color:#fff4dd}
+.disp{font-family:"Playfair Display",serif;font-weight:700}
+.eb{position:absolute;left:100px;font-size:32px;letter-spacing:8px;font-weight:600;color:#2bb39a}
+.ln{position:absolute;left:100px;width:880px;overflow:hidden}
+.ln span{display:block;white-space:nowrap}
+.acc{color:#2bb39a}
+.sub{position:absolute;left:100px;width:880px;font-size:38px;line-height:1.4;color:rgba(255,244,221,.8)}
+.ln{height:130px}.ln span{font-size:92px;line-height:130px}
+.card{position:absolute;left:100px;width:880px;height:230px;border-radius:36px;background:#f4f8f7;color:#102a2d}
+.card h3{position:absolute;left:48px;top:34px;font-size:64px;font-weight:700;font-family:"Playfair Display",serif}
+.card p{position:absolute;left:48px;top:118px;font-size:30px;color:#46595b}
+.dots{position:absolute;right:44px;top:42px;display:grid;grid-template-columns:repeat(4,34px);gap:14px}
+.dots i{width:34px;height:34px;border-radius:50%;background:#b7cfcb;display:block}
+</style>
+<div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+  <p id="b-eb" class="clip eb" style="top:340px" data-start="0.1" data-duration="4.4">ENCUENTRA TU FORMA</p>
+  <div class="clip ln disp" style="top:420px" data-start="0.2" data-duration="4.3"><span id="b-l1">Elige el plan</span></div>
+  <div class="clip ln disp acc" style="top:550px" data-start="0.2" data-duration="4.3"><span id="b-l2">que encaja contigo.</span></div>
+  <div id="b-c1" class="clip card" style="top:800px" data-start="0.2" data-duration="4.3"><h3>Una hora</h3><p>Entre clase y clase</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="b-c2" class="clip card" style="top:1070px" data-start="0.2" data-duration="4.3"><h3>Una tarde</h3><p>Con tus amigos</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="b-c3" class="clip card" style="top:1340px" data-start="0.2" data-duration="4.3"><h3>Un gesto</h3><p>Pequeño, pero que se nota</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#b-eb",{opacity:0,x:-40},{opacity:1,x:0,duration:.5,ease:"power3.out"},.1);
+["#b-l1","#b-l2"].forEach((s,i)=>tl.fromTo(s,{yPercent:115},{yPercent:0,duration:.7,ease:"power4.out"},.2+i*.15));
+["#b-c1","#b-c2","#b-c3"].forEach((c,i)=>{
+ const t=.6+i*.25;
+ tl.fromTo(c,{x:(i%2?-1:1)*1100,rotation:(i%2?-4:4)},{x:0,rotation:0,duration:.75,ease:"back.out(1.2)"},t);
+ tl.fromTo(c+" i",{backgroundColor:"#b7cfcb",scale:1},{backgroundColor:"#0b7a85",scale:1,duration:.15,stagger:.07},t+.7+i*.15);
+ tl.fromTo(c+" i",{scale:1},{keyframes:[{scale:1.35,duration:.1},{scale:1,duration:.15}],stagger:.07},t+.7+i*.15);
+});
+tl.to(["#b-eb","#b-l1","#b-l2","#b-c1","#b-c2","#b-c3"],{opacity:0,y:-60,duration:.4,ease:"power2.in",stagger:.04},4.0);
+window.__timelines["s2"]=tl;
+</script>
+</template>
