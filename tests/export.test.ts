@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import ExcelJS from 'exceljs';
 import { expect, test } from 'vitest';
 import { buildWorkbook, sheetNames } from '../src/lib/export';
@@ -34,4 +35,10 @@ test('buildWorkbook: una hoja por voluntariado con cabeceras y datos legibles', 
 test('buildWorkbook acepta títulos con apóstrofos', async () => {
   const a = { id: 1, title: "'Sonrisas' de Navidad", startsAt: new Date() } as Activity;
   await expect(buildWorkbook([{ activity: a, people: [] }])).resolves.toBeInstanceOf(Buffer);
+});
+
+test('exceljs carga sin require() de ES Modules, que el runtime de Vercel no soporta', () => {
+  const script = "const E = require('exceljs'); new E.Workbook().xlsx.writeBuffer().then(() => console.log('ok'))";
+  const out = execFileSync(process.execPath, ['--no-experimental-require-module', '-e', script], { encoding: 'utf8' });
+  expect(out.trim()).toBe('ok');
 });
