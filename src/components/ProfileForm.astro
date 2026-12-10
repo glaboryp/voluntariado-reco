@@ -44,8 +44,8 @@ const err = (k: string) => (errors[k] ? { 'aria-invalid': 'true', 'aria-describe
   </fieldset>
   <div class="field">
     <label for="referredBy">¿Quién te ha invitado?</label>
-    <input id="referredBy" name="referredBy" maxlength="120" value={values.referredBy ?? ''} {...err('referredBy')} />
-    {errors.referredBy ? <p class="error" id="referredBy-error">{errors.referredBy}</p> : <p class="hint">Opcional. Si ya vienes a Recoletos, déjalo vacío.</p>}
+    <input id="referredBy" name="referredBy" maxlength="120" required value={values.referredBy ?? ''} {...err('referredBy')} />
+    {errors.referredBy ? <p class="error" id="referredBy-error">{errors.referredBy}</p> : <p class="hint">Si vienes habitualmente a Recoletos, pon «Reco».</p>}
   </div>
   {requireConsent && (
     <div class="field">

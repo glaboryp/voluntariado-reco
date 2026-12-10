@@ -72,8 +72,9 @@ export function parseProfileForm(fd: FormData, requireConsent: boolean): Parsed<
   if (adult !== 'si' && adult !== 'no') errors.isAdult = 'Indica si eres mayor de edad.';
   const car = text(fd, 'hasCar');
   if (car !== 'si' && car !== 'no') errors.hasCar = 'Indica si puedes llevar coche.';
-  const referredBy = text(fd, 'referredBy') || null;
-  if (referredBy && referredBy.length > 120) errors.referredBy = 'Escríbelo en menos de 120 caracteres.';
+  const referredBy = text(fd, 'referredBy');
+  if (!referredBy) errors.referredBy = 'Dinos quién te ha invitado. Si vienes habitualmente a Recoletos, pon «Reco».';
+  else if (referredBy.length > 120) errors.referredBy = 'Escríbelo en menos de 120 caracteres.';
   if (requireConsent && !fd.get('consent')) errors.consent = 'Necesitamos tu consentimiento para guardar tus datos.';
 
   if (Object.keys(errors).length) return { ok: false, errors };
