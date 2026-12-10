@@ -7,7 +7,7 @@ Web para que los estudiantes de Recoletos vean los voluntariados de la campaña 
 
 ## Desarrollo local
 
-Necesitas Node 22+, pnpm y Docker.
+Necesitas Node 26, pnpm y Docker.
 
 ```bash
 pnpm install
