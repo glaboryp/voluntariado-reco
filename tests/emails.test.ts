@@ -54,8 +54,9 @@ describe('plantillas', () => {
   });
 
   test('aviso a admins escapa los datos de la persona', () => {
-    const m = adminSignupEmail(activity, { ...person, fullName: '<i>Ana</i>', phone: '600' }, 'jefa@x.es');
+    const m = adminSignupEmail(activity, { ...person, fullName: '<i>Ana</i>', phone: '600', referredBy: 'Reco' }, 'jefa@x.es');
     expect(m.to).toBe('jefa@x.es');
+    expect(m.text).toContain('Teléfono: 600\nInvitada por: Reco');
     expect(m.html).toContain('&lt;i&gt;Ana&lt;/i&gt;');
     expect(m.html).not.toContain('<i>Ana</i>');
   });
