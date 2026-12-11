@@ -107,12 +107,13 @@ export function changeEmail(before: Activity, after: Activity, p: Person): Mail 
   return render(p.email, COPY.change, after, p.fullName, rows, '/mis-voluntariados');
 }
 
-export function adminSignupEmail(a: Activity, p: Person & { phone: string }, to: string): Mail {
+export function adminSignupEmail(a: Activity, p: Person & { phone: string; referredBy: string | null }, to: string): Mail {
   const url = `${process.env.SITE_URL ?? ''}/admin/voluntariados/${a.id}`;
   const intro = `${p.fullName} se ha apuntado a ${a.title}.`;
   const rows: Row[] = [
     { label: 'Email', value: p.email },
     { label: 'Teléfono', value: p.phone },
+    { label: 'Invitada por', value: p.referredBy ?? '—' },
     ...detailRows(a),
     { label: 'Plazas', value: `${a.taken} de ${a.capacity} ocupadas` },
   ];
